@@ -28,7 +28,8 @@ import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.VarbitID;
 import net.runelite.api.gameval.VarPlayerID;
-import net.runelite.api.widgets.WidgetID;
+import net.runelite.api.widgets.ComponentID;
+import net.runelite.api.widgets.WidgetUtil;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.events.ConfigChanged;
@@ -46,6 +47,9 @@ import net.runelite.client.ui.NavigationButton;
 )
 public final class AccountSnapshotPlugin extends Plugin
 {
+	private static final int ACHIEVEMENT_DIARY_SCROLL_GROUP_ID =
+		WidgetUtil.componentToInterface(ComponentID.ACHIEVEMENT_DIARY_SCROLL_TITLE);
+
 	@Inject private Client client;
 	@Inject private ClientThread clientThread;
 	@Inject private ClientToolbar clientToolbar;
@@ -259,7 +263,7 @@ public final class AccountSnapshotPlugin extends Plugin
 				scheduleBankCapture(lastBankTab == 0);
 			}
 		}
-		else if (event.getGroupId() == WidgetID.ACHIEVEMENT_DIARY_SCROLL_GROUP_ID)
+		else if (event.getGroupId() == ACHIEVEMENT_DIARY_SCROLL_GROUP_ID)
 		{
 			scheduleDiaryTaskCapture(event.getGroupId());
 		}
@@ -625,7 +629,7 @@ public final class AccountSnapshotPlugin extends Plugin
 		{
 			if (action.contains(region.toLowerCase(Locale.ENGLISH)))
 			{
-				scheduleDiaryTaskCapture(WidgetID.ACHIEVEMENT_DIARY_SCROLL_GROUP_ID);
+				scheduleDiaryTaskCapture(ACHIEVEMENT_DIARY_SCROLL_GROUP_ID);
 				break;
 			}
 		}

@@ -1,7 +1,6 @@
 package com.accountsnapshot;
 
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -27,7 +26,7 @@ import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.DBTableID;
 import net.runelite.api.gameval.VarbitID;
 import net.runelite.api.gameval.VarPlayerID;
-import net.runelite.api.widgets.WidgetInfo;
+import net.runelite.api.widgets.ComponentID;
 import net.runelite.client.util.Text;
 
 @Slf4j
@@ -70,17 +69,19 @@ public final class SnapshotService
 	private final AccountSnapshotConfig config;
 	private final SnapshotCollector collector;
 	private final SectionStore store;
-	private final Gson compactGson = new GsonBuilder().disableHtmlEscaping().create();
-	private final Gson prettyGson = new GsonBuilder().disableHtmlEscaping().setPrettyPrinting().create();
+	private final Gson compactGson;
+	private final Gson prettyGson;
 	private final Map<String, JsonArray> pendingContainers = new LinkedHashMap<>();
 
 	@Inject
-	SnapshotService(Client client, AccountSnapshotConfig config, SnapshotCollector collector, SectionStore store)
+	SnapshotService(Client client, AccountSnapshotConfig config, SnapshotCollector collector, SectionStore store, Gson gson)
 	{
 		this.client = client;
 		this.config = config;
 		this.collector = collector;
 		this.store = store;
+		this.compactGson = gson.newBuilder().disableHtmlEscaping().create();
+		this.prettyGson = gson.newBuilder().disableHtmlEscaping().setPrettyPrinting().create();
 	}
 
 	void stageBank(ItemContainer container)
@@ -608,7 +609,7 @@ public final class SnapshotService
 	private static String detectDiaryRegion(JsonObject observation)
 	{
 		String title = InterfaceParsers.componentText(observation,
-			WidgetInfo.ACHIEVEMENT_DIARY_SCROLL_TITLE.getPackedId());
+			ComponentID.ACHIEVEMENT_DIARY_SCROLL_TITLE);
 		String fromTitle = diaryRegionFromTitle(title);
 		if (fromTitle != null) return fromTitle;
 		JsonArray text = observation.getAsJsonArray("text");
