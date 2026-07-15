@@ -40,7 +40,7 @@ import net.runelite.client.ui.NavigationButton;
 
 @Slf4j
 @PluginDescriptor(
-	name = "Account Snapshot",
+	name = "Account Snapshot Export",
 	description = "Passively exports account progress and observed game data as JSON",
 	tags = {"json", "export", "account", "bank", "quests"}
 )
